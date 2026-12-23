@@ -57,6 +57,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.TabIconsMode;
 import com.exteragram.messenger.utils.folders.FolderUiHelper;
+import com.exteragram.messenger.utils.ui.VovaMaterialMotion;
 
 import org.telegram.messenger.AndroidUtilities;
 import org.telegram.messenger.Emoji;
@@ -372,6 +373,7 @@ public class FilterTabsView extends FrameLayout {
                 id1 = selectedTabId;
                 id2 = previousId;
             }
+
             if (currentTab.id == id1) {
                 key = activeTextColorKey;
                 animateToKey = aActiveTextColorKey;
@@ -1084,7 +1086,7 @@ public class FilterTabsView extends FrameLayout {
         deletePaint.setStrokeWidth(dp(1.5f));
 
         selectorDrawable = new GradientDrawable(GradientDrawable.Orientation.LEFT_RIGHT, null);
-        float rad = AndroidUtilities.dpf2(14);
+        float rad = AndroidUtilities.dpf2(16);
         selectorDrawable.setCornerRadii(new float[]{rad, rad, rad, rad, rad, rad, rad, rad});
         selectorDrawable.setColor(Theme.getColor(tabLineColorKey, resourcesProvider));
 
@@ -1296,6 +1298,7 @@ public class FilterTabsView extends FrameLayout {
                 delegate.onSamePageSelected();
                 return;
             }
+            VovaMaterialMotion.selectionFeedback(tabView);
             scrollToTab(tabView.currentTab, position);
         });
         listView.setOnItemLongClickListener((view, position) -> {
@@ -1696,9 +1699,9 @@ public class FilterTabsView extends FrameLayout {
 
             final float add = additionalTabWidth / 2f;
 
-            final int y = height / 2 - dp(14);
-            selectorDrawable.setBounds((int) (indicatorX - dp(TAB_INTERNAL_PADDING) - add), y, (int) (indicatorX + indicatorWidth + dp(TAB_INTERNAL_PADDING) + add), y + dp(28));
-            selectorDrawable.setAlpha(31);
+            final int y = height / 2 - dp(16);
+            selectorDrawable.setBounds((int) (indicatorX - dp(TAB_INTERNAL_PADDING) - add), y, (int) (indicatorX + indicatorWidth + dp(TAB_INTERNAL_PADDING) + add), y + dp(32));
+            selectorDrawable.setAlpha(41);
             selectorDrawable.draw(canvas);
             canvas.restore();
         }
