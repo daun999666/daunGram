@@ -1451,4 +1451,9 @@
     <string name="VovaShapePixelTriangle">Пиксельный треугольник</string>
     <string name="VovaShapeBun">Булочка</string>
     <string name="VovaShapeHeart">Сердце</string>
+    <string name="VovaSelected">Выбрано</string>
+    <string name="VovaDialogCorners">Скругление диалогов</string>
+    <string name="VovaDialogCornersCompact">Компактное</string>
+    <string name="VovaDialogCornersStandard">Стандартное</string>
+    <string name="VovaDialogCornersExpressive">Выразительное</string>
 </resources>

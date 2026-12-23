@@ -1497,4 +1497,9 @@
     <string name="VovaShapePixelTriangle">Pixel triangle</string>
     <string name="VovaShapeBun">Bun</string>
     <string name="VovaShapeHeart">Heart</string>
+    <string name="VovaSelected">Selected</string>
+    <string name="VovaDialogCorners">Dialog corners</string>
+    <string name="VovaDialogCornersCompact">Compact</string>
+    <string name="VovaDialogCornersStandard">Standard</string>
+    <string name="VovaDialogCornersExpressive">Expressive</string>
 </resources>

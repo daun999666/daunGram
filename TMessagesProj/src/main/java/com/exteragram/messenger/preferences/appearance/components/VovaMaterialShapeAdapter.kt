@@ -1,8 +1,8 @@
 package com.exteragram.messenger.preferences.appearance.components
 
 import android.content.Context
+import android.content.res.ColorStateList
 import android.graphics.Canvas
-import android.graphics.Color
 import android.graphics.Paint
 import android.view.Gravity
 import android.view.View
@@ -12,9 +12,10 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.exteragram.messenger.utils.ui.VovaMaterialShapes
 import com.exteragram.messenger.utils.ui.VovaMaterialSymbols
-import com.google.android.material.color.MaterialColors
-import com.google.android.material.R as MaterialR
 import org.telegram.messenger.AndroidUtilities
+import org.telegram.messenger.LocaleController.getString
+import org.telegram.messenger.R
+import org.telegram.ui.ActionBar.Theme
 
 class VovaMaterialShapeAdapter(
     private val context: Context,
@@ -35,10 +36,9 @@ class VovaMaterialShapeAdapter(
             gravity = Gravity.CENTER_VERTICAL
             minimumHeight = AndroidUtilities.dp(64f)
             setPadding(AndroidUtilities.dp(20f), AndroidUtilities.dp(8f), AndroidUtilities.dp(20f), AndroidUtilities.dp(8f))
-            setBackgroundColor(
-                if (selected) MaterialColors.getColor(context, MaterialR.attr.colorSecondaryContainer, 0xFFE7E0EC.toInt())
-                else MaterialColors.getColor(context, MaterialR.attr.colorSurface, Color.TRANSPARENT)
-            )
+            if (selected) {
+                setBackgroundColor(Theme.multAlpha(Theme.getColor(Theme.key_dialogRadioBackgroundChecked), 0.14f))
+            }
         }
         val preview = ShapePreview(context, shape, selected)
         row.addView(preview, LinearLayout.LayoutParams(AndroidUtilities.dp(44f), AndroidUtilities.dp(44f)))
@@ -46,14 +46,15 @@ class VovaMaterialShapeAdapter(
             text = VovaMaterialShapes.displayName(shape)
             textSize = 16f
             gravity = Gravity.CENTER_VERTICAL
-            setTextColor(
-                if (selected) MaterialColors.getColor(context, MaterialR.attr.colorOnSecondaryContainer, Color.BLACK)
-                else MaterialColors.getColor(context, MaterialR.attr.colorOnSurface, Color.BLACK)
-            )
+            setTextColor(Theme.getColor(Theme.key_dialogTextBlack))
             setPadding(AndroidUtilities.dp(18f), 0, 0, 0)
         }
         row.addView(label, LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.MATCH_PARENT, 1f))
-        if (selected) row.addView(VovaMaterialSymbols.image(context, "done", "Selected"), LinearLayout.LayoutParams(AndroidUtilities.dp(24f), AndroidUtilities.dp(24f)))
+        if (selected) {
+            val check = VovaMaterialSymbols.image(context, "done", getString(R.string.VovaSelected))
+            check.imageTintList = ColorStateList.valueOf(Theme.getColor(Theme.key_dialogRadioBackgroundChecked))
+            row.addView(check, LinearLayout.LayoutParams(AndroidUtilities.dp(24f), AndroidUtilities.dp(24f)))
+        }
         return row
     }
 
@@ -64,11 +65,7 @@ class VovaMaterialShapeAdapter(
     ) : View(context) {
         private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             style = Paint.Style.FILL
-            color = if (selected) {
-                MaterialColors.getColor(context, androidx.appcompat.R.attr.colorPrimary, 0xFF6750A4.toInt())
-            } else {
-                MaterialColors.getColor(context, MaterialR.attr.colorOnSurfaceVariant, 0xFF49454F.toInt())
-            }
+            color = Theme.getColor(if (selected) Theme.key_dialogRadioBackgroundChecked else Theme.key_dialogTextGray3)
         }
 
         override fun onDraw(canvas: Canvas) {
