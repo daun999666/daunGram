@@ -29,8 +29,6 @@ import androidx.core.graphics.ColorUtils;
 import org.telegram.messenger.LocaleController;
 import org.telegram.messenger.utils.ViewOutlineProviderImpl;
 
-import com.google.android.material.color.MaterialColors;
-
 import com.exteragram.messenger.ExteraConfig;
 import com.exteragram.messenger.utils.ui.FabUiHelper;
 import com.exteragram.messenger.utils.ui.UIUtil;
@@ -207,24 +205,9 @@ public class FragmentFloatingButton extends FrameLayout implements FactorAnimato
             }
         } else {
             if (FabUiHelper.isMaterial3Fab()) {
-                final int iconColor = MaterialColors.getColor(
-                        getContext(),
-                        com.google.android.material.R.attr.colorOnPrimaryContainer,
-                        Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider)
-                );
-                final int containerColor = MaterialColors.getColor(
-                        getContext(),
-                        com.google.android.material.R.attr.colorPrimaryContainer,
-                        Theme.getColor(Theme.key_featuredStickers_addButton, resourcesProvider)
-                );
-                final int rippleColor = ColorUtils.setAlphaComponent(
-                        MaterialColors.getColor(
-                                getContext(),
-                                androidx.appcompat.R.attr.colorPrimary,
-                                iconColor
-                        ),
-                        0x33
-                );
+                final int iconColor = Theme.getColor(Theme.key_chats_actionIcon, resourcesProvider);
+                final int containerColor = Theme.getColor(Theme.key_chats_actionBackground, resourcesProvider);
+                final int rippleColor = ColorUtils.setAlphaComponent(iconColor, 0x33);
                 imageView.setColorFilter(iconColor, PorterDuff.Mode.SRC_IN);
                 progressView.setProgressColor(iconColor);
                 setBackground(new RippleDrawable(
