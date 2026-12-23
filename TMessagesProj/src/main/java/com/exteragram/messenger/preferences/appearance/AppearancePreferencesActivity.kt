@@ -28,7 +28,7 @@ import com.exteragram.messenger.preferences.BasePreferencesActivity
 import com.exteragram.messenger.preferences.SwitchGroup
 import com.exteragram.messenger.preferences.appearance.components.AvatarCornersPreviewCell
 import com.exteragram.messenger.preferences.appearance.components.VovaMaterialShapeAdapter
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import android.app.AlertDialog
 import com.exteragram.messenger.preferences.appearance.components.ChatListPreviewCell
 import com.exteragram.messenger.preferences.appearance.components.FilterTabsPreviewCell
 import com.exteragram.messenger.preferences.utils.SettingsRegistry
@@ -250,7 +250,7 @@ class AppearancePreferencesActivity : BasePreferencesActivity() {
         when (clickedItem) {
             AppearanceItem.FAB_MATERIAL_SHAPE -> {
                 val shapes = VovaMaterialShapes.shapeNames()
-                MaterialAlertDialogBuilder(view.context)
+                AlertDialog.Builder(view.context)
                     .setTitle(getString(R.string.VovaMaterialFabShape))
                     .setAdapter(VovaMaterialShapeAdapter(view.context, shapes, VovaMaterialShapes.selectedFabShapeName())) { dialog, index ->
                         VovaMaterialShapes.setSelectedFabShape(shapes[index])
